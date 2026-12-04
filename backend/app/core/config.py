@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     admin_password: str = ""
     cors_origins: str = "http://localhost:3000,http://localhost:3001"
 
-   @model_validator(mode="after")
+    @model_validator(mode="after")
     def assemble_local_database_url(self):
         if not self.database_url:
             self.database_url = URL.create(
